@@ -50,8 +50,8 @@ document.addEventListener('DOMContentLoaded', () => {
         eps.forEach(e => { h2 += `<tr><td>${e.centro}</td><td>${e.localidad}</td><td>${e.tramo}</td><td>${e.inicio}</td><td>${e.fin}</td><td class="num">${e.semanas}</td><td class="num">${fmt(e.cerca, 1)}</td><td class="num">${fmt(e.p90_max, 1)}</td><td><span class="hz-chip ${e.relevante ? 'si' : 'no'}">${e.relevante ? 'Relevante' : 'Menor de 15 min'}</span></td></tr>`; });
         if (!eps.length) h2 += '<tr><td colspan="9">Este centro no tiene episodios con el criterio adoptado.</td></tr>';
         document.getElementById('hz-tabla-episodios').innerHTML = h2 + '</tbody></table>';
-        let h3 = '<table class="hz-tabla"><thead><tr><th>Factor del RIC</th><th class="num">Semanas seguidas</th><th class="num">Episodios</th><th class="num">Relevantes</th></tr></thead><tbody>';
-        DF_SENSIBILIDAD.forEach(s => { const ad = s.factor === 1.5 && s.semanas === 3; h3 += `<tr${ad ? ' class="total"' : ''}><td>${fmt(s.factor, 1)}${ad ? ' (adoptado)' : ''}</td><td class="num">${s.semanas}</td><td class="num">${s.episodios}</td><td class="num">${s.relevantes}</td></tr>`; });
+        let h3 = '<table class="hz-tabla"><thead><tr><th>Factor del RIC</th><th class="num">Semanas seguidas</th><th class="num">Falsas alarmas (año de referencia)</th><th class="num">Episodios</th><th class="num">Relevantes</th></tr></thead><tbody>';
+        DF_SENSIBILIDAD.forEach(s => { const ad = s.factor === 1.5 && s.semanas === 3; h3 += `<tr${ad ? ' class="total"' : ''}><td>${fmt(s.factor, 1)}${ad ? ' (adoptado)' : ''}</td><td class="num">${s.semanas}</td><td class="num">${s.falsas_alarmas}</td><td class="num">${s.episodios}</td><td class="num">${s.relevantes}</td></tr>`; });
         document.getElementById('hz-tabla-sensibilidad').innerHTML = h3 + '</tbody></table>';
     }
 
